@@ -4,16 +4,17 @@
 > Giữ nguyên tên file `TEAMS.md` ở thư mục gốc repo, giữ nguyên các dòng `- Tên nhóm:` … và tiêu đề cột của bảng. Chỉ thay chỗ `____`.
 > Kiểm bằng `python run.py check`: phần "Kiểm TEAMS.md" không báo gì là đúng format.
 
-- Tên nhóm: ____
-- Lớp: ____
-- Track: ____
-- Link repo: ____
+- Tên nhóm: RubyInTheRock
+- Lớp: L3A
+- Track: A
+- Link repo: https://github.com/VOX304/K5-L3-Day15-RubyInTheRock-AI-Product-Hackathon
 
 | STT | Họ và tên | Mã học viên | Vai trò | Phần việc chính |
 |---|---|---|---|---|
-| 1 | ____ | ____ | Đội trưởng | ____ |
-| 2 | ____ | ____ | Thành viên | ____ |
-| 3 | ____ | ____ | Thành viên | ____ |
+| 1 | Võ Công Minh | 2A202603520 | Đội trưởng | Chốt lát cắt, spec, nộp checkpoint |
+| 2 | Khuất Tiến Minh | 2A202603616 | Thành viên | Bộ câu thử, metric spec, data card |
+| 3 | Nguyễn Ngọc Hiếu | 2A202603502 | Thành viên | Bản chạy thử, nối model, chặn rủi ro |
+| 4 | Trương Việt Công | 2A202603585 | Thành viên | Bằng chứng (đào log, khảo sát), mô phỏng chi phí |
 
 **Quy tắc điền**
 - **Lớp:** `L3A` hoặc `L3B`. **Track:** một chữ `A` (EdTech), `B` (Y tế), `C` (Du lịch), `D` (Thương mại điện tử), `E` (Tài chính) hoặc `F` (Làn khác). **Link repo:** link GitHub công khai của nhóm.
