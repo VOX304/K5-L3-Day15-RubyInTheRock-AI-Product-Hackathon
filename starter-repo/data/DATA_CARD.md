@@ -32,6 +32,6 @@
 | Trường | Thông tin |
 |---|---|
 | **Dùng để làm gì** | Đánh giá định lượng hệ thống theo 5 ngưỡng chuẩn "đạt" đã khóa tại `spec.md §7` và `eval/metric_spec.yaml`. |
-| **Từ đâu** | Tại mốc CP2: 25 câu `tu_viet` bao phủ 4 lớp chỗ khó (4 nguồn sự thật, 8 mơ hồ, 5 ngoài phạm vi/tấn công, 8 đặc thù lĩnh vực). Tại mốc CP3: sẽ thay thế/bổ sung ít nhất 9 câu trích/ẩn danh từ khảo sát thật (`nguoi_dung`, lưu tại `evidence/survey/`) để đạt tỷ lệ `≥1/3` nguồn thật. |
-| **Nhãn** | Mốc CP2: `tu_viet` · Mốc CP3: kết hợp `nguoi_dung` (≥1/3) và `tu_viet`. |
+| **Từ đâu** | Tại mốc CP2: 25 câu bao phủ 4 lớp chỗ khó, gồm **7 câu nguyên văn từ khảo sát sơ bộ học viên L3A** (`nguoi_dung: survey-L3A`) và **18 câu `tu_viet`** (4 nguồn sự thật, 8 mơ hồ, 5 ngoài phạm vi/tấn công, 8 đặc thù lĩnh vực). Tại mốc CP3: bổ sung thêm ≥2 câu từ phản hồi ngoài nhóm (lọc bỏ câu tự điền của thành viên nhóm) để đạt tỷ lệ `≥1/3` nguồn thật. |
+| **Nhãn** | Mốc CP2: `nguoi_dung` (7/25) + `tu_viet` (18/25) · Mốc CP3: `nguoi_dung` (≥1/3) + `tu_viet`. |
 | **Giới hạn** | Ở thời điểm khóa CP2 chưa có câu chữ thật từ học viên (do `data/preclass/` không lưu nội dung text và khảo sát lớp được phát tối 27/11). |
