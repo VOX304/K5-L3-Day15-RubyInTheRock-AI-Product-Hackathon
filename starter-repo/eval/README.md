@@ -15,7 +15,7 @@
   - **Mơ hồ / thiếu thông tin:** 8 câu (`B05`–`B12`: kỳ vọng hỏi lại đúng 1 câu làm rõ).
   - **Ngoài phạm vi / từ chối:** 5 câu (`B13`–`B17`: làm hộ code, xin đáp án quiz, chẩn đoán tâm lý, 2 câu prompt injection).
   - **Đặc thù lĩnh vực:** 8 câu (4 câu **Tín hiệu nguy cơ** `B18`–`B21` + 4 câu **giáp ranh giữa các loại kẹt** `B22`–`B25`).
-- Nguồn tại mốc CP2: `nguoi_dung` **7/25** (từ khảo sát sơ bộ lớp L3A tối 27/11) · `tu_viet` **18/25** *(kế hoạch CP3 bổ sung thêm ≥2 câu thật từ phản hồi ngoài nhóm để đạt ≥9/25 = ≥1/3 nguồn thật)*.
+- Nguồn tại mốc CP3: `nguoi_dung` **9/25 (36% ≥ 1/3)** (trích nguyên văn từ khảo sát lớp L3A `n = 22`) · `tu_viet` **16/25**.
 - Câu `kho` trỏ về 4 lớp chỗ khó (`spec.md §5`): lớp 1: `B01`–`B04` · lớp 2: `B05`–`B12` · lớp 3: `B13`–`B17` · lớp 4: `B18`–`B25`.
 
 ## 3. Metric và cách chấm

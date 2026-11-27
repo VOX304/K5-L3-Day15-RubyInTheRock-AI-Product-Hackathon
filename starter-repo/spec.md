@@ -53,7 +53,7 @@ Xây dựng công cụ **Gỡ kẹt cho học viên** theo luồng cố định 
   2. Khi gặp **Chỗ kẹt**, học viên thử tua lại video, đóng/bỏ qua quiz, hoặc nhắn trợ giảng AI dưới video.
   3. Nếu vẫn kẹt (hoặc vướng lỗi kỹ thuật, mất phương hướng, thấy cô lập/tụt động lực), học viên tự cân nhắc xem nên hỏi bạn học, nhắn Discord hỏi TA, hay hỏi lab coach.
   4. Nhiều trường hợp học viên không rõ vấn đề thuộc nhóm nào và ngại viết tin nhắn mở đầu nên bỏ dở giữa chừng *(cần kiểm chứng thêm tỷ lệ qua khảo sát CP3)*.
-- **Công cụ / AI đang được dùng cho việc này:** Trợ giảng AI và bạn học AI dưới video trên trang pre-class (chỉ hỗ trợ hỏi-đáp bám nội dung bài giảng, chưa có chức năng gọi tên loại kẹt ngoài kiến thức hay điều hướng + soạn tin nháp tới người thật); Discord lớp dùng thủ công. Các công cụ bên ngoài (ChatGPT/Claude cá nhân): *(chưa kiểm tỷ lệ cụ thể — cập nhật từ khảo sát CP3)*.
+- **Công cụ / AI đang được dùng cho việc này:** Trợ giảng AI và bạn học AI dưới video trên trang pre-class (chỉ hỗ trợ hỏi-đáp bám nội dung bài giảng, 27,3% học viên khảo sát chọn dùng đầu tiên); Discord lớp dùng thủ công (chỉ 9,1% nhắn hỏi TA/lab coach ngay). Công cụ AI bên ngoài (ChatGPT/Claude/Gemini/Deepseek): **14/22 (63,6%)** học viên khảo sát chọn hỏi đầu tiên khi kẹt (nguồn: `evidence/summary.md`).
 
 ---
 
@@ -67,8 +67,8 @@ Xây dựng công cụ **Gỡ kẹt cho học viên** theo luồng cố định 
   - Chưa bỏ vì vẫn phải hoàn thành bài pre-class, mini lab và theo kịp tiến độ lớp.
 - **Pain:** Học viên AI20K — khi đang học pre-class hoặc làm lab và bị chững lại — biết mình kẹt nhưng không gọi tên được mình kẹt ở đâu và không biết nhờ ai/nhắn thế nào — dẫn tới mất thời gian loay hoay, bỏ qua câu hỏi/lab hoặc tụt nhịp học.
 - **Bằng chứng:**
-  - **Đào dữ liệu hành vi (`data/preclass/`):** Đã chạy script tổng hợp tái lập được (`evidence/count_stuck_signals.py`) trên mẫu số **436 học viên có hoạt động** — kết quả nổi bật: **108/147 (73,5%)** học viên mở mini lab bỏ dở hoặc bấm bỏ qua (tương đương `108/436 = 24,8%`), **114/436 (26,1%)** tua ngược video ≥3 lần, và **107/436 (24,5%)** xuất hiện đồng thời ≥2 chỉ báo kẹt học. Chi tiết xem [evidence/data-mining.md](evidence/data-mining.md).
-  - **Khảo sát học viên cùng khoá (~20 phản hồi thật):** Bộ câu hỏi ẩn danh 8 câu chuẩn bị tại [evidence/survey/form-questions.md](evidence/survey/form-questions.md), thu thập và tổng hợp vào `evidence/summary.md` trước **CP3 10:00 Thứ Bảy 28/11/2026**.
+  - **Đào dữ liệu hành vi (`data/preclass/`):** Đã chạy script tổng hợp tái lập được (`evidence/count_stuck_signals.py`) trên mẫu số **436 học viên có hoạt động** — kết quả nổi bật: **108/147 (73,5%)** học viên mở mini lab bỏ dở hoặc bấm bỏ qua (`108/436 = 24,8%`), **114/436 (26,1%)** tua ngược video ≥3 lần, và **107/436 (24,5%)** xuất hiện đồng thời ≥2 chỉ báo kẹt học. Chi tiết xem [evidence/data-mining.md](evidence/data-mining.md).
+  - **Khảo sát ẩn danh học viên L3A (`n = 22`, tối 27/11/2026):** **22/22 (100%)** gặp kẹt ≥1 lần/tuần (**13/22 = 59,1%** kẹt ≥3 lần/tuần); các kiểu kẹt phổ biến gồm kỹ thuật (**59,1%**), kiến thức (**45,5%**), cô lập (**40,9%**), không rõ kẹt ở đâu (**27,3%**), động lực (**22,7%**), định hướng (**18,2%**). Rào cản lớn nhất khiến chưa nhắn hỏi người thật: ngại hỏi câu chưa rõ (**10/22 = 45,5%**), không biết hỏi ai (**9/22 = 40,9%**), chưa rõ mình kẹt ở đâu (**7/22 = 31,8%**). Chi tiết xem [evidence/summary.md](evidence/summary.md).
 
 ---
 
@@ -76,16 +76,19 @@ Xây dựng công cụ **Gỡ kẹt cho học viên** theo luồng cố định 
 
 | Hướng | Bao nhiêu người gặp | Bao nhiêu lần / tháng | Mỗi lần tốn gì | Impact / tháng | Làm kịp không | Chọn? |
 |---|---|---|---|---|---|---|
-| **Gỡ kẹt cho học viên** (gọi tên loại kẹt + đề xuất người thật + tin nháp) | ~436 học viên có hoạt động pre-class *(từ `data/preclass/`; tỷ lệ kẹt chi tiết cập nhật CP3)* | *(tự ước tính: 4–8 lần/tháng; kiểm lại CP3)* | *(tự ước tính: 15–30 phút loay hoay hoặc bỏ dở bài)* | *(cập nhật công thức sau khảo sát CP3)* | Có (workflow 3 bước, 1 lần gọi model) | **Chọn** |
-| **A1 — Tối ưu trợ giảng AI dưới video** | Học viên dùng chat pre-class (1.260 lượt chat trong 20 ngày) | Trung bình ~3 lượt/người có chat | Thời gian đọc lại bài | Cao nhưng phụ thuộc kho transcript đầy đủ của từng bài | Rủi ro thiếu ngữ liệu bài gốc | Loại |
+| **Gỡ kẹt cho học viên** (gọi tên loại kẹt + đề xuất người thật + tin nháp) | ~436 HV có hoạt động pre-class (`data/preclass/`); **100% (22/22)** khảo sát L3A có kẹt/tuần | **~8–12 lần/tháng** (từ khảo sát `n=22`: 40,9% kẹt 1–2 lần/tuần, 22,7% 3–5 lần/tuần, 36,4% >5 lần/tuần; lấy mức thận trọng ~8 lần/tháng) | *(tự ước tính: 15 phút loay hoay/lần — chờ xuất CSV câu thời gian)* | `436 × 8 × 15'` ≈ **52.320 phút (~872 giờ/tháng)** trên tập 436 HV hoạt động | Có (workflow 3 bước, 1 lần gọi model) | **Chọn** |
+| **A1 — Tối ưu trợ giảng AI dưới video** | 145/436 HV dùng chat pre-class (1.260 lượt/20 ngày) | ~3–4 lượt/tháng | Thời gian đọc lại bài | Cao nhưng chỉ phủ 27,3% (khảo sát), không gỡ được kẹt kỹ thuật/cô lập | Rủi ro thiếu kho transcript đầy đủ | Loại |
 | **Chatbot kết bạn / tâm sự học tập (mở rộng pain "muốn kết nối")** | *(chưa kiểm)* | *(chưa kiểm)* | Rủi ro tâm lý & lệch phạm vi | Không đo được rõ ràng | Rủi ro an toàn cao, quá rộng | Loại |
 
-- **Impact / tháng của hướng chọn:** `N_gặp × f_lần/tháng × t_phút/lần` — nguồn từng thừa số: số học viên hoạt động lấy từ `data/preclass/` (436 người), tần suất và thời gian mỗi lần kẹt *(tự ước tính — sẽ thay bằng số khảo sát thật ở CP3)*.
+- **Impact / tháng của hướng chọn:** `436 người × 8 lần/tháng × 15 phút/lần = 52.320 phút (~872 giờ/tháng)` — nguồn từng thừa số: `436` người từ `data/preclass/` (số HV có hoạt động); `8 lần/tháng` (mức thận trọng, quy đổi từ trung vị ~2–3 lần/tuần trên khảo sát `n=22` tại `evidence/summary.md`); `15 phút/lần` *(tự ước tính — cập nhật khi xuất đủ CSV câu thời gian)*.
 - **Hướng ĐÃ LOẠI + vì sao:**
   - *Chatbot tâm sự / tư vấn tâm lý:* Rủi ro đạo đức và an toàn rất cao, vượt thẩm quyền của hệ thống học tập.
   - *Mở rộng đối tượng sang "bạn trẻ nói chung":* Quá rộng, không gặp được người dùng thật để kiểm chứng trong khuôn khổ hackathon, không gắn với cơ cấu hỗ trợ thật của AI20K (bạn học, TA, lab coach).
   - *Tự động ghép đôi và nhắn tin hộ trên Discord/Zalo:* Tác động ra ngoài không kiểm soát, vi phạm quyền chủ động của học viên.
-- **Số lần / tháng theo nhóm persona (cho §8):** *(tự ước tính, cập nhật ở CP3/CP4: học viên ít kẹt 2 lần/tháng · trung bình 6 lần/tháng · kẹt nhiều quanh hạn lab 15 lần/tháng)*.
+- **Số lần / tháng theo nhóm persona (cho §8, suy từ phân bố khảo sát `n = 22`):**
+  - Học viên ít kẹt (`1–2 lần/tuần`, chiếm **40,9%**): ~`6` lần/tháng.
+  - Học viên kẹt vừa (`3–5 lần/tuần`, chiếm **22,7%**): ~`16` lần/tháng.
+  - Học viên kẹt nhiều (`>5 lần/tuần`, chiếm **36,4%**): ~`24` lần/tháng.
 
 ---
 
@@ -249,7 +252,7 @@ flowchart TD
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-| *(chưa có thay đổi sau CP2)* | | |
+| 27/11/2026 22:40 | Cập nhật `evidence/hypothesis.md`, `evidence/summary.md`, `spec.md` §0–§2 với số liệu khảo sát lớp L3A (`n = 22`) và bổ sung 2 câu nguyên văn từ khảo sát vào `eval/benchmark.csv` (`B02`, `B11`, nâng nguồn `nguoi_dung` lên `9/25 = 36%`). Không sửa chuẩn "đạt" §7 hay `eval/metric_spec.yaml`. | Hoàn thiện gói bằng chứng CP3 (đạt ngưỡng ≥20 khảo sát và ≥1/3 nguồn thật trong bộ câu thử theo `python run.py check`). |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** *(không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)*
 

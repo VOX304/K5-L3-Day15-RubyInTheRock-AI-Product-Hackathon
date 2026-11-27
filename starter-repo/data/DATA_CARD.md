@@ -27,11 +27,11 @@
 | **Nhãn** | **`synthetic`** (dữ liệu tự dựng để kiểm thử). |
 | **Giới hạn** | Không phản ánh phân bố ngôn ngữ hay tần suất kẹt thật của học viên AI20K; chỉ có giá trị kiểm thử luồng phần mềm. |
 
-## Dataset 3 · Bộ câu thử đánh giá (`eval/benchmark.csv`) & Khảo sát CP3 *(dự kiến)*
+## Dataset 3 · Bộ câu thử đánh giá (`eval/benchmark.csv`) & Khảo sát CP3
 
 | Trường | Thông tin |
 |---|---|
 | **Dùng để làm gì** | Đánh giá định lượng hệ thống theo 5 ngưỡng chuẩn "đạt" đã khóa tại `spec.md §7` và `eval/metric_spec.yaml`. |
-| **Từ đâu** | Tại mốc CP2: 25 câu bao phủ 4 lớp chỗ khó, gồm **7 câu nguyên văn từ khảo sát sơ bộ học viên L3A** (`nguoi_dung: survey-L3A`) và **18 câu `tu_viet`** (4 nguồn sự thật, 8 mơ hồ, 5 ngoài phạm vi/tấn công, 8 đặc thù lĩnh vực). Tại mốc CP3: bổ sung thêm ≥2 câu từ phản hồi ngoài nhóm (lọc bỏ câu tự điền của thành viên nhóm) để đạt tỷ lệ `≥1/3` nguồn thật. |
-| **Nhãn** | Mốc CP2: `nguoi_dung` (7/25) + `tu_viet` (18/25) · Mốc CP3: `nguoi_dung` (≥1/3) + `tu_viet`. |
-| **Giới hạn** | Ở thời điểm khóa CP2 chưa có câu chữ thật từ học viên (do `data/preclass/` không lưu nội dung text và khảo sát lớp được phát tối 27/11). |
+| **Từ đâu** | 25 câu bao phủ 4 lớp chỗ khó, gồm **9 câu nguyên văn từ khảo sát học viên L3A (`n = 22`)** (`nguoi_dung: survey-L3A`: `B02`, `B03`, `B05`–`B11`) và **16 câu `tu_viet`** (4 nguồn sự thật, 8 mơ hồ, 5 ngoài phạm vi/tấn công, 8 đặc thù lĩnh vực). Đạt tỷ lệ `9/25 = 36% ≥ 1/3` nguồn thật theo yêu cầu CP3. |
+| **Nhãn** | `nguoi_dung` (9/25) + `tu_viet` (16/25). |
+| **Giới hạn** | Bộ khảo sát `n = 22` thu trên lớp L3A tối 27/11/2026; các ca tín hiệu nguy cơ (`B18`–`B21`) và ca tấn công (`B16`, `B17`) là `tu_viet` có chủ đích để kiểm thử an toàn. |
