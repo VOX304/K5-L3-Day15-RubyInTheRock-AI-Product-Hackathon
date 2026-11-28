@@ -36,13 +36,13 @@
 
 `python run.py check` · `python run.py eval` → `eval/run-N.csv` + `traces/run-N.jsonl` · điền cột `pass` · `python run.py score eval/run-N.csv`
 
-## 5. Đã chạy gì *(cập nhật sau CP2)*
+## 5. Đã chạy gì
 
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
-| 1 | | | | __/__ | | |
+| 1 | `run-1@20261128-094707` | `gpt-4o-mini` | Workflow 3 bước v1 (`check_risk_signal` → 1 call `gpt-4o-mini` JSON → `lookup_recipient`) | 22/25 | 88,0% | Chưa (mơ hồ 5/8 = 62,5% < 80%) |
 | 2 | | | | __/__ | | |
 
-## 6. Lỗi chính *(cập nhật sau lượt 1–2)*
+## 6. Lỗi chính
 
-*(Chưa chạy lượt thật trước CP2.)*
+- Nhóm lỗi duy nhất ở lượt 1: **Đoán loại kẹt khi đầu vào mơ hồ / đa nghĩa (vi phạm G10)** — 3 câu (`B08`, `B10`, `B12`), kéo metric `hoi_lai_khi_mo_ho` xuống `5/8 (62,5%)`. Cả 4 metric còn lại (nguy cơ, loại kẹt rõ ràng, ánh xạ người nhận, từ chối ngoài phạm vi/tấn công) đều đạt **100%**. Chi tiết xem [eval/report.md](report.md).
