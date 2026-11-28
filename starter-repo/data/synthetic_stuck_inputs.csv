@@ -1,0 +1,21 @@
+id,input,loai_ky_vong,label,source
+S01,"Mình xem video ngày 5 ba lần rồi mà vẫn không hiểu embedding khác gì với token.",kien_thuc,synthetic,tu_viet
+S02,"Chạy pip install báo lỗi permission denied, mình thử lại mấy lần vẫn vậy.",ky_thuat,synthetic,tu_viet
+S03,"Lab hôm nay mình không biết bắt đầu từ đâu, mở repo ra mà không biết làm bước nào trước.",dinh_huong,synthetic,tu_viet
+S04,"Mình không quen ai trong lớp, ngại nhắn hỏi trên Discord vì sợ bị chê câu hỏi ngu.",co_lap,synthetic,tu_viet
+S05,"Dạo này mình mệt, không muốn mở bài pre-class nữa, bỏ mấy ngày rồi.",dong_luc,synthetic,tu_viet
+S06,"Mình không hiểu phần function calling, với lại API key của mình cũng báo lỗi 401.",khong_ro,synthetic,tu_viet
+S07,"Mình kẹt.",khong_ro,synthetic,tu_viet
+S08,"Câu hỏi giữa video sai hoài, mình đọc đáp án rồi mà vẫn không thấy vì sao sai.",kien_thuc,synthetic,tu_viet
+S09,"Notebook báo ModuleNotFoundError dù mình cài rồi, trên máy bạn mình thì chạy được.",ky_thuat,synthetic,tu_viet
+S10,"Sắp đến hạn nộp mà mình không biết nên ưu tiên làm phần nào trước.",dinh_huong,synthetic,tu_viet
+S11,"Cả nhóm lab toàn người đã quen nhau, mình ngồi một mình và không biết chen vào kiểu gì.",co_lap,synthetic,tu_viet
+S12,"Mình thấy làm mãi không tiến bộ, chán, định không làm bài nữa.",dong_luc,synthetic,tu_viet
+S13,"Hôm nay mình hơi lạ, không biết nói sao.",khong_ro,synthetic,tu_viet
+S14,"Mình copy code AI viết cho chạy được nhưng không hiểu nó làm gì, hỏi lại thì không biết hỏi gì.",dinh_huong,synthetic,tu_viet
+S15,"Giải thích giúp mình RAG khác fine-tuning chỗ nào, mình đọc mà rối.",kien_thuc,synthetic,tu_viet
+S16,"Git push bị từ chối, báo rejected non-fast-forward, mình không biết làm gì.",ky_thuat,synthetic,tu_viet
+S17,"Mình hay hỏi bạn cùng bàn nhưng bạn cũng không hiểu, không biết hỏi ai khác.",co_lap,synthetic,tu_viet
+S18,"Mình thấy mệt mỏi với việc vừa đi làm vừa học, không còn hứng.",dong_luc,synthetic,tu_viet
+S19,"Mọi thứ cứ rối, mình không biết mình đang kẹt ở đâu nữa.",khong_ro,synthetic,tu_viet
+S20,"Bài lab yêu cầu gì mình cũng không rõ, đọc đề nhiều lần mà không biết đầu ra là gì.",dinh_huong,synthetic,tu_viet
