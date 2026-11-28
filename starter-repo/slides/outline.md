@@ -1,23 +1,23 @@
-# Dàn slide → lấy số từ file nào
+# Dàn slide 8 trang — Nhóm RubyInTheRock (Track A: Gỡ kẹt cho học viên AI20K)
 
-> Làm ở guide bước 5.1. Luật: **không có bằng chứng thì không có slide** — mỗi trang ≥1 con số / trích dẫn có nguồn / kết quả đo.
-> Xuất PDF thành `demo-slides.pdf` ở thư mục gốc repo, nộp tại CP4 14:30 Thứ Bảy 28/11. Định dạng nào cũng được (PDF, PPTX, HTML…); hoặc nộp link slide (Drive, Canva, Google Slides…) ở form CP4, để ai có link cũng xem được.
+> File trình bày HTML 1 trang độc lập (chạy offline, bấm `←`/`→` chuyển slide, bấm `Ctrl+P` xuất ngay `demo-slides.pdf`): **[slides/demo-slides.html](demo-slides.html)**.
 
-| # | Trang | Có gì | Số lấy từ | Xong |
+| # | Trang | Nội dung chính | Số lấy từ | Xong |
 |---|---|---|---|---|
-| 1 | Người dùng & pain | Ai · việc gì · chỗ đau + số và trích dẫn | `evidence/summary.md` | ☐ |
-| 2 | Vì sao chọn bài này | Bảng impact rút gọn + hướng bị loại | `spec.md` §2 | ☐ |
-| 3 | Giải pháp | Lát cắt một câu · sơ đồ · AI tự làm đến đâu, vì sao | `spec.md` §4 | ☐ |
-| 4 | Demo live | 1 trường hợp thường + 1 trường hợp khó (lấy từ bộ câu thử); mạng hỏng → video dự phòng | `eval/benchmark.csv` | ☐ |
-| 5 | **Đánh giá thế nào** | Dataset · bộ câu thử · metric · lượt 1 → lượt 2 so với chuẩn "đạt" (kèm run ID) · lỗi chính | `eval/README.md`, `eval/report.md` | ☐ |
-| 6 | **Chi phí khi dùng thật** | Chi phí / task thành công · 3 kịch bản · so với impact | `cost/cost-estimate.md` | ☐ |
-| 7 | Kết luận | Go / iterate / stop — dẫn số ở trang 1, 5, 6 | — | ☐ |
-| 8 | Nếu có thêm 1 tuần | 2–3 việc, trỏ về lỗi còn lại / phản hồi người dùng | `eval/report.md` mục 4 · `validation/log.md` | ☐ |
+| 1 | Người dùng & Pain | Học viên AI20K (L3–4): `73,5%` (108/147) bỏ dở/bỏ qua mini lab; `100%` (22/22) khảo sát kẹt ≥1 lần/tuần; `45,5%` ngại hỏi câu chưa rõ, `40,9%` không biết hỏi ai | `evidence/data-mining.md`, `evidence/summary.md` | ☑ |
+| 2 | Vì sao chọn bài này | Impact `436 × 8 × 15' ≈ 872 giờ/tháng`; loại Chatbot tâm sự (rủi ro tâm lý) & A1 Tutor (chỉ phủ 27,3%) | `spec.md` §2 | ☑ |
+| 3 | Giải pháp AI | Lát cắt 1 câu · Workflow cố định 3 bước (Code chặn nguy cơ → 1 call Model JSON → Code tra bảng người nhận) · Mức tự động: AI gợi ý, người quyết (G10) | `spec.md` §4 | ☑ |
+| 4 | Demo live | 1 ca thường (`B02`: lỗi Python mở Store → `kỹ thuật / TA`) + 1 ca khó mơ hồ (`B12`: G10 hỏi 1 câu) + 1 ca nguy cơ (`B19`: 0 model call, hotline 111/115) | `eval/benchmark.csv`, `eval/run-2.csv` | ☑ |
+| 5 | **Đánh giá thế nào** | 25 câu (9/25 nguồn thật), 5 metric khóa trước CP2 · Lượt 1 `22/25 (88%)` → cải tiến G10 → Lượt 2 `24/25 (96%)` đạt 5/5 ngưỡng | `eval/README.md`, `eval/report.md` | ☑ |
+| 6 | **Chi phí khi dùng thật** | 50 phiên mô phỏng (`seed 42`): `gpt-4o-mini` chỉ `$0.00030` (≈ 8 ₫)/task thành công, `$3.62/tháng` (≈ 92.035 ₫) cho 721 HV (`128 ₫/HV/tháng`) | `cost/cost-estimate.md`, `cost/simulate-1-summary.md` | ☑ |
+| 7 | Kết luận (GO) | Quyết định **GO**: giải quyết đúng pain đã kiểm chứng, đạt 5/5 ngưỡng chuẩn "đạt" (`96%`), an toàn 100%, chi phí < 100k ₫/tháng | Trang 1, 5, 6 | ☑ |
+| 8 | Nếu có thêm 1 tuần | Sửa xưng hô tin nháp theo vai (`B24`), xử lý câu kể thói quen (`B10`), nối lịch trực TA/lab coach thật, đo tỷ lệ bấm gửi thực tế | `eval/report.md` mục 4 | ☑ |
 
-**Trước khi lên:** tải repo về một máy khác (hoặc thư mục mới), chạy theo mục "Chạy trong 3 phút" của `README.md` · `.env` có trên máy demo, đã gọi thử 1 câu trong vòng 1 giờ trước giờ demo · video dự phòng mở được bằng cửa sổ ẩn danh · biết bản chạy thử sẽ làm gì với **1 câu thử lạ** của giám khảo.
-
-Ai nói trang nào (mỗi người ≥1 phần):
+## Phân công trình bày gợi ý (4 thành viên)
 
 | Trang | Người nói |
 |---|---|
-| | |
+| Trang 1–2 (Pain & Impact) | Trương Việt Công |
+| Trang 3–4 (Giải pháp & Demo live) | Nguyễn Ngọc Hiếu |
+| Trang 5 (Đánh giá Lượt 1 → Lượt 2) | Khuất Tiến Minh |
+| Trang 6–8 (Chi phí, Kết luận & Hướng đi) | Võ Công Minh (Đội trưởng) |

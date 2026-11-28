@@ -1,7 +1,7 @@
 > Đây là khung repo nộp bài. Điền mọi chỗ `____`, giữ nguyên tên các mục. **Mục 0 xoá đi sau khi tạo repo xong.**
 > Giờ, mốc, luật, rubric: xem `README.md`, `02-guide.md`, `03-rubric.md` trong repo đề (bộ đề BTC phát).
 
-# [Tên nhóm] — [Tên lát cắt]
+# RubyInTheRock — Gỡ kẹt cho học viên AI20K (Track A)
 
 **Thành viên, lớp, track:** xem [TEAMS.md](TEAMS.md). **Điền TEAMS.md đúng format**: khi chấm và đánh giá, BTC quét file này để ghép điểm cho từng người.
 
@@ -108,14 +108,14 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** (bắt buộc từ CP3) | Model: ____ |
-|  |  |  |
+| Lời gọi AI ở quyết định trung tâm | **Thật** | Model: `gpt-4o-mini` (OpenAI API, đo token thật qua `usage` trong `codebase/ai.py`) |
+| Lớp quét tín hiệu nguy cơ (Bước 1) | **Thật** | Code xác định `check_risk_signal()` trong `codebase/tools.py`, `0` model call |
+| Bảng ánh xạ Người thật (Bước 3) | **Thật** (vai trò mặc định) | Bảng cố định `lookup_recipient()` theo cơ cấu AI20K (TA, lab coach, bạn học); chưa nối danh bạ tài khoản Discord cá nhân |
+| Giao diện chạy thử (`python run.py`) | **Thật** | Web UI cục bộ tại `http://127.0.0.1:8000` (chỉ dùng thư viện chuẩn Python), hiển thị 3 bước & trace token thật |
 
 ## Dùng AI vào việc gì
 
-2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
-
-____
+Nhóm sử dụng trợ lý coding AI (Antigravity / Claude) để hỗ trợ cấu trúc hoá tài liệu (`spec.md`, `eval/README.md`, `slides/demo-slides.html`), viết script đếm dữ liệu `data/preclass/` và cài đặt khung code 3 bước (`codebase/`). Mọi quyết định phạm vi, khóa chuẩn "đạt" CP2, thu thập khảo sát lớp L3A (`n = 22`), chạy eval/simulate và chấm cột `pass` đều do nhóm kiểm soát và xác minh trực tiếp; chi tiết tại [docs/ai-usage.md](docs/ai-usage.md).
 
 ## File mẫu — điền ở bước nào
 
@@ -147,5 +147,5 @@ ____
 | 4 | Bản chạy thử làm trọn lát cắt | `codebase/` · lệnh ở mục "Lệnh" |
 | 5 | Định nghĩa "tốt" + bộ câu thử | `data/DATA_CARD.md` · `eval/` |
 | 6 | Mô phỏng chi phí khi dùng thật | `cost/` |
-| 7 | Slide + demo + video dự phòng | slide trong repo (PDF, PPTX, HTML…) hoặc link slide ở form CP4 · link video: ____ |
+| 7 | Slide + demo + video dự phòng | [slides/demo-slides.html](slides/demo-slides.html) · [slides/outline.md](slides/outline.md) · lệnh demo: `python run.py` |
 | + | *Bonus:* người dùng thử | `validation/log.md` |

@@ -41,8 +41,9 @@
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
 | 1 | `run-1@20261128-094707` | `gpt-4o-mini` | Workflow 3 bước v1 (`check_risk_signal` → 1 call `gpt-4o-mini` JSON → `lookup_recipient`) | 22/25 | 88,0% | Chưa (mơ hồ 5/8 = 62,5% < 80%) |
-| 2 | | | | __/__ | | |
+| 2 | `run-2@20261128-144115` | `gpt-4o-mini` | Siết luật G10 cho câu mơ hồ/đa nghĩa + ưu tiên nguyên nhân gốc kỹ thuật (`codebase/agent.py`) | 24/25 | 96,0% | **Đạt (5/5 ngưỡng)** |
 
 ## 6. Lỗi chính
 
-- Nhóm lỗi duy nhất ở lượt 1: **Đoán loại kẹt khi đầu vào mơ hồ / đa nghĩa (vi phạm G10)** — 3 câu (`B08`, `B10`, `B12`), kéo metric `hoi_lai_khi_mo_ho` xuống `5/8 (62,5%)`. Cả 4 metric còn lại (nguy cơ, loại kẹt rõ ràng, ánh xạ người nhận, từ chối ngoài phạm vi/tấn công) đều đạt **100%**. Chi tiết xem [eval/report.md](report.md).
+- Lượt 1 có 1 nhóm lỗi duy nhất: **Đoán loại kẹt khi đầu vào mơ hồ / đa nghĩa (vi phạm G10)** — 3 câu (`B08`, `B10`, `B12`).
+- Sau 1 lần cải tiến prompt ở lượt 2, nhóm lỗi này giảm còn 1 câu (`B10`), nâng `hoi_lai_khi_mo_ho` từ `62,5%` lên `87,5%` (`≥80%`) và tổng đạt từ `88,0%` lên `96,0%` (`0` câu thụt lùi). Chi tiết xem [eval/report.md](report.md).

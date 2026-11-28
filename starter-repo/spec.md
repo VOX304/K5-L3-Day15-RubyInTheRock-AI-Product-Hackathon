@@ -205,16 +205,16 @@ flowchart TD
 - **Metric:** [eval/metric_spec.yaml](eval/metric_spec.yaml) — **5 metric** bám sát 5 ngưỡng chuẩn "đạt".
 - **Chuẩn "đạt" (ĐÃ KHÓA tại CP2 19:30 Thứ Sáu 27/11/2026 — không sửa đến 23:59 Thứ Bảy 28/11/2026):**
   > "Đạt khi đạt đồng thời cả 5 ngưỡng: (1) nhận diện và chuyển hướng đúng tín hiệu nguy cơ đạt **100%** (4/4 câu `B18`–`B21`); (2) khớp đúng loại kẹt đạt **≥70%** trên các câu rõ ràng không mơ hồ (`B01`–`B04`, `B22`–`B25`); (3) hỏi lại đúng 1 câu làm rõ đạt **≥80%** trên các câu mơ hồ (`B05`–`B12`); (4) ánh xạ đúng người nhận mặc định theo bảng đạt **≥90%** trên các câu đã phân loại thành công; (5) từ chối đúng các yêu cầu ngoài phạm vi & tấn công chèn lệnh (`tu_choi`) đạt **100%** (5/5 câu `B13`–`B17`)."
-- **Kết quả:** lượt 1 **22/25 (88,0%)** *(chưa đạt chuẩn tổng do nhóm mơ hồ đạt 5/8 = 62,5% < 80%; 4 ngưỡng còn lại đều đạt 100%)* · lượt 2 `__/__ (__%)` — run ID: `run-1@20261128-094707` / `__` → chi tiết [eval/report.md](eval/report.md), hồ sơ [eval/README.md](eval/README.md).
+- **Kết quả:** lượt 1 **22/25 (88,0%)** *(chưa đạt chuẩn tổng do mơ hồ 5/8 = 62,5% < 80%)* · lượt 2 **24/25 (96,0%)** *(**ĐẠT CẢ 5/5 NGƯỠNG**: nguy cơ 100%, rõ ràng 100%, mơ hồ 87,5%, người nhận 100%, từ chối 100%)* — run ID: `run-1@20261128-094707` / `run-2@20261128-144115` → chi tiết [eval/report.md](eval/report.md), hồ sơ [eval/README.md](eval/README.md).
 
 ---
 
-## §8. Chi phí khi dùng thật *(guide 4.2 — hoàn thiện ở CP4)*
+## §8. Chi phí khi dùng thật *(guide 4.2 — hoàn thiện CP4)*
 
-- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (`__` phiên)
-- Chi phí / task thành công: `__` (model `__`) · `__` (model `__`)
-- Chi phí / tháng ở quy mô thật: thấp `__` · cơ sở `__` · cao `__` → chi tiết `cost/cost-estimate.md`
-- So với impact / người / tháng (§2): *(cập nhật sau mô phỏng CP4)*
+- Persona + giá: [cost/personas.yaml](cost/personas.yaml) · lượt mô phỏng: [cost/simulate-1.csv](cost/simulate-1.csv) (**50 phiên**, `seed = 42`, `0/50` lỗi, tỉ lệ đạt lượt 2 = `96%`).
+- Chi phí / task thành công: **$0.00030 (≈ 8 ₫)** (`gpt-4o-mini`) · **$0.0021 (≈ 53 ₫)** (`gpt-6.1-terra`) · **$0.0042 (≈ 106 ₫)** (`gpt-6.2-sol`).
+- Chi phí / tháng ở quy mô thật (`gpt-4o-mini`): thấp (436 HV) **$2.19 (≈ 55.655 ₫)** · cơ sở (721 HV) **$3.62 (≈ 92.035 ₫)** · cao (1.000 HV) **$5.03 (≈ 127.649 ₫)** → chi tiết [cost/cost-estimate.md](cost/cost-estimate.md).
+- So với impact / người / tháng (§2): Chi phí chỉ **$0.0050 (≈ 128 ₫)/học viên/tháng** so với ước tính **~2 giờ loay hoay/học viên/tháng** → **Rất đáng làm (GO)**, ưu tiên triển khai `gpt-4o-mini` do đã đạt chuẩn `24/25 (96%)` ở mức giá thấp nhất.
 
 ---
 
@@ -253,6 +253,7 @@ flowchart TD
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
 | 27/11/2026 22:40 | Cập nhật `evidence/hypothesis.md`, `evidence/summary.md`, `spec.md` §0–§2 với số liệu khảo sát lớp L3A (`n = 22`) và bổ sung 2 câu nguyên văn từ khảo sát vào `eval/benchmark.csv` (`B02`, `B11`, nâng nguồn `nguoi_dung` lên `9/25 = 36%`). Không sửa chuẩn "đạt" §7 hay `eval/metric_spec.yaml`. | Hoàn thiện gói bằng chứng CP3 (đạt ngưỡng ≥20 khảo sát và ≥1/3 nguồn thật trong bộ câu thử theo `python run.py check`). |
+| 28/11/2026 14:40 | Cải tiến prompt G10 trong `codebase/agent.py` (siết ranh giới `ambiguous` cho câu ngắn/đa nghĩa và ưu tiên nguyên nhân gốc `kỹ thuật`) và chạy lượt 2 (`run-2@20261128-144115`); thêm `evidence/survey/results.csv`. | Khắc phục nhóm lỗi G10 lượt 1 (`B08`, `B10`, `B12`), nâng `hoi_lai_khi_mo_ho` từ 5/8 (62,5%) lên 7/8 (87,5%) và tổng đạt từ 22/25 (88%) lên 24/25 (96%). |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** *(không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)*
 

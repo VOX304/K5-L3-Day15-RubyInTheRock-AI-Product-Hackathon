@@ -8,7 +8,7 @@
 |---|---|---|
 | Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☑ Đạt (436 HV hoạt động, script tái lập) | [evidence/data-mining.md](data-mining.md) · [count_stuck_signals.py](count_stuck_signals.py) |
 | Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ Không dùng (bỏ theo kế hoạch CP1) | — |
-| Khảo sát (≥20 người, đúng người dùng AI20K) | ☑ Đạt (`n = 22` phản hồi lớp L3A)* | [evidence/survey/form-questions.md](survey/form-questions.md) *(cần xuất `results.csv` ẩn danh)* |
+| Khảo sát (≥20 người, đúng người dùng AI20K) | ☑ Đạt (`n = 22` phản hồi lớp L3A) | [evidence/survey/form-questions.md](survey/form-questions.md) · [results.csv](survey/results.csv) |
 
 *\*Lưu ý minh bạch:* Form thu được 22 phản hồi từ lớp L3A tối 27/11/2026 (nhóm cần xuất `evidence/survey/results.csv` ẩn danh và lọc bỏ bất kỳ lượt điền thử nào của thành viên nhóm nếu có để đảm bảo toàn bộ là phản hồi ngoài nhóm).
 
